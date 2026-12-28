@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DeathCalibrationMod</AssemblyName>
+    <RootNamespace>DeathCalibrationMod</RootNamespace>
+    <Deterministic>false</Deterministic>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+
+    <!-- 指向游戏 exe，编译时用它定位 Managed 目录。可通过 -p:GameExePath="..." 覆盖。 -->
+    <GameExePath Condition="'$(GameExePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\A Dance of Fire and Ice\A Dance of Fire and Ice.exe</GameExePath>
+    <GameExePath Condition="'$(GameExePath)' == '' and Exists('D:\Steam\steamapps\common\A Dance of Fire and Ice\A Dance of Fire and Ice.exe')">D:\Steam\steamapps\common\A Dance of Fire and Ice\A Dance of Fire and Ice.exe</GameExePath>
+
+    <GameDir>$([System.IO.Path]::GetDirectoryName('$(GameExePath)'))</GameDir>
+    <GameName>$([System.IO.Path]::GetFileNameWithoutExtension('$(GameExePath)'))</GameName>
+    <GameManagedDir>$(GameDir)\$(GameName)_Data\Managed</GameManagedDir>
+
+    <!-- 若把游戏 DLL 复制到 lib/Managed 则优先使用本地副本 -->
+    <LocalManagedDir Condition="Exists('$(MSBuildProjectDirectory)\lib\Managed\Assembly-CSharp.dll')">$(MSBuildProjectDirectory)\lib\Managed</LocalManagedDir>
+    <ManagedAssembliesDir Condition="'$(LocalManagedDir)' != ''">$(LocalManagedDir)</ManagedAssembliesDir>
+    <ManagedAssembliesDir Condition="'$(ManagedAssembliesDir)' == ''">$(GameManagedDir)</ManagedAssembliesDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedAssembliesDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(ManagedAssembliesDir)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RDTools">
+      <HintPath>$(ManagedAssembliesDir)\RDTools.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(ManagedAssembliesDir)\UnityModManager\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityModManager">
+      <HintPath>$(ManagedAssembliesDir)\UnityModManager\UnityModManager.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedAssembliesDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(ManagedAssembliesDir)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(ManagedAssembliesDir)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(ManagedAssembliesDir)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(ManagedAssembliesDir)\UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

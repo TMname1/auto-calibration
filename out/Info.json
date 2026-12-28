@@ -1,0 +1,12 @@
+{
+  "Id": "DeathCalibrationMod",
+  "DisplayName": "死亡后输入延迟校准建议",
+  "Author": "TMname1",
+  "Version": "0.1.0",
+  "ManagerVersion": "0.27.0",
+  "Requirements": [],
+  "AssemblyName": "DeathCalibrationMod.dll",
+  "EntryMethod": "DeathCalibrationMod.Main.Load",
+  "HomePage": "https://github.com/TMname1/auto-calibration",
+  "Repository": "https://github.com/TMname1/auto-calibration"
+}

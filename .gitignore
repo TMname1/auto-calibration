@@ -1,0 +1,5 @@
+bin/
+obj/
+dist/
+.code-review-graph/
+*.zip
